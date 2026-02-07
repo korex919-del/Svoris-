@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight Tracking Application</title>
+</head>
+<body>
+    <h1>Weight Tracking Application</h1>
+    <form>
+        <label for="weight">Enter weight:</label>
+        <input type="number" id="weight" name="weight" required>
+        <button type="submit">Submit</button>
+    </form>
+    <h2>Your Weight Log:</h2>
+    <ul id="weight-log"></ul>
+    <script>
+        const form = document.querySelector('form');
+        const weightLog = document.getElementById('weight-log');
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const weight = document.getElementById('weight').value;
+            const li = document.createElement('li');
+            li.textContent = `Weight: ${weight} kg - Date: ${new Date().toISOString().slice(0, 19).replace('T', ' ')} UTC`;
+            weightLog.appendChild(li);
+            form.reset();
+        });
+    </script>
+</body>
+</html>
